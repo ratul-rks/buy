@@ -10,6 +10,8 @@ import {
 import { FaCreditCard, FaLock, FaSpinner } from "react-icons/fa";
 import toast from "react-hot-toast";
 
+import { serverUrl } from "../../config";
+
 // Initialize Stripe
 // Make sure to call `loadStripe` outside of a component's render to avoid
 // recreating the `Stripe` object on every render.
@@ -35,7 +37,7 @@ const CheckoutForm = ({ orderId, amount, onSuccess, onCancel }) => {
       // ===== == Create payment intent
       const token = localStorage.getItem("token");
       const response = await fetch(
-        "http://localhost:8000/api/payment/stripe/create-payment-intent",
+        `${serverUrl}/api/payment/stripe/create-payment-intent`,
         {
           method: "POST",
           headers: {

@@ -23,6 +23,8 @@ import {
   FaShoppingCart,
 } from "react-icons/fa";
 
+import { serverUrl } from "../../config";
+
 const Order = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -46,7 +48,7 @@ const Order = () => {
       setLoading(true);
       const token = localStorage.getItem("token");
       const response = await fetch(
-        `http://localhost:8000/api/order/my-orders`,
+        `${serverUrl}/api/order/my-orders`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

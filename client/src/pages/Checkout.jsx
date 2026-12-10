@@ -16,6 +16,8 @@ import {
   FaArrowLeft,
 } from "react-icons/fa";
 
+import { serverUrl } from "../../config";
+
 const Checkout = () => {
   const { orderId } = useParams();
   const navigate = useNavigate();
@@ -27,7 +29,7 @@ const Checkout = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await fetch(
-        `http://localhost:8000/api/order/user/${orderId}`,
+        `${serverUrl}/api/order/user/${orderId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
