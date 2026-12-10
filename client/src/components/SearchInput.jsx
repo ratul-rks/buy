@@ -5,6 +5,7 @@ import { IoCloseOutline } from "react-icons/io5";
 import { CiSearch } from "react-icons/ci";
 import { useNavigate } from "react-router-dom";
 import { getData } from "../helpers";
+import { serverUrl } from "../../config";
 
 const SearchInput = () => {
   const [search, setSearch] = useState("");
@@ -18,8 +19,8 @@ const SearchInput = () => {
       setFilteredProducts([]);
       return;
     }
-
-    const endpoint = `http://localhost:8000/api/products?_search=${search}`;
+      const endpoint = `${serverUrl}/api/products?_search=${search}`;
+    // const endpoint = `http://localhost:8000/api/products?_search=${search}`;
 
     try {
       setLoading(true);
